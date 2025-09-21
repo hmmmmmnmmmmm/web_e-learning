@@ -54,13 +54,11 @@
 
         <form action="<?= site_url('auth/login'); ?>" method="post">
             
-            <!-- Email -->
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
                 <input type="text" name="email" id="email" class="form-control" required>
             </div>
             
-            <!-- Password -->
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" name="password" id="password" class="form-control" required>

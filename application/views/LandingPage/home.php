@@ -7,7 +7,6 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#">📘 E-LEARNING</a>
@@ -45,7 +44,6 @@
           </td>
         </tr>
 
-        <!-- Modal Edit -->
         <div class="modal fade" id="modalEdit<?= $row->id_siswa ?>" tabindex="-1">
           <div class="modal-dialog">
             <div class="modal-content">
@@ -79,7 +77,6 @@
     </table>
   </div>
 
-  <!-- Modal Tambah -->
   <div class="modal fade" id="modalTambah" tabindex="-1">
     <div class="modal-dialog">
       <div class="modal-content">

@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= $judul ?></title>
-  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
@@ -56,7 +55,6 @@
 </head>
 <body>
 
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#">📘 E-LEARNING</a>
@@ -77,7 +75,6 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <section class="hero-section">
     <div class="container">
       <div class="row align-items-center">
@@ -94,7 +91,6 @@
     </div>
   </section>
 
-  <!-- About Section -->
   <section class="about-section">
     <div class="container">
       <h5 class="fw-bold mb-4">About us</h5>
@@ -116,7 +112,6 @@
     </div>
   </section>
 
-  <!-- Categories Section -->
   <section class="categories" id="categories">
     <div class="container text-center">
       <h5 class="mb-4">CATEGORIES</h5>
@@ -125,7 +120,7 @@
           <div class="card category-card p-3">
             <img src="https://img.freepik.com/free-vector/back-school-equipment-supplies-cartoon-vector-illustration_107791-16295.jpg" class="card-img-top" alt="kelas 7">
             <div class="card-body">
-              <a href="#" class="btn btn-primary">Kelas 7</a>
+              <a href="<?= base_url('auth')?>" class="btn btn-primary">Kelas 7</a>
             </div>
           </div>
         </div>
@@ -133,7 +128,7 @@
           <div class="card category-card p-3">
             <img src="https://img.freepik.com/free-vector/school-supplies-concept-illustration_114360-904.jpg" class="card-img-top" alt="kelas 8">
             <div class="card-body">
-              <a href="#" class="btn btn-primary">Kelas 8</a>
+              <a href="<?= base_url('auth')?>" class="btn btn-primary">Kelas 8</a>
             </div>
           </div>
         </div>
@@ -141,7 +136,7 @@
           <div class="card category-card p-3">
             <img src="https://img.freepik.com/free-vector/back-school-concept-illustration_114360-906.jpg" class="card-img-top" alt="kelas 9">
             <div class="card-body">
-              <a href="#" class="btn btn-primary">Kelas 9</a>
+              <a href="<?= base_url('auth')?>" class="btn btn-primary">Kelas 9</a>
             </div>
           </div>
         </div>
@@ -149,7 +144,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="row">
@@ -164,7 +158,6 @@
     </div>
   </footer>
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

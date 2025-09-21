@@ -51,7 +51,6 @@ class Home extends CI_Controller {
                 'email' => $this->input->post('email'),
             ];
 
-            // jika password diisi → update
             if (!empty($this->input->post('password'))) {
                 $data['password'] = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
             }

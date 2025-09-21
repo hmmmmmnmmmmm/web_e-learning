@@ -59,7 +59,6 @@
 
 <div class="container-fluid">
   <div class="row">
-    <!-- Sidebar -->
     <div class="col-md-3 col-lg-2 sidebar d-flex flex-column align-items-center">
       <img src="https://cdn-icons-png.flaticon.com/512/706/706830.png" alt="Profile">
       <h5><?= $nama ?></h5>
@@ -93,12 +92,10 @@
       </div>
     </div>
 
-    <!-- Content -->
     <div class="col-md-9 col-lg-10">
       <div class="content">
         <h5>Rata rata semua nilai</h5>
         
-        <!-- Contoh Chart -->
         <canvas id="nilaiChart"></canvas>
       </div>
     </div>

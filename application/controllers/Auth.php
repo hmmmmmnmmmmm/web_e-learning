@@ -13,7 +13,6 @@ class Auth extends CI_Controller {
 
     public function index()
     {
-        // Kalau sudah login, langsung arahkan ke dashboard sesuai role
         if ($this->session->userdata('logged_in')) {
             if ($this->session->userdata('role') === 'guru') {
                 redirect('guru/dashboard');

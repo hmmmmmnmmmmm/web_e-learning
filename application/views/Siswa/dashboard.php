@@ -59,7 +59,6 @@
 
 <div class="container-fluid">
   <div class="row">
-    <!-- Sidebar -->
     <div class="col-md-3 col-lg-2 sidebar d-flex flex-column align-items-center">
       <img src="https://cdn-icons-png.flaticon.com/512/201/201818.png" alt="Profile">
       <h5><?= $nama ?></h5>
@@ -70,16 +69,13 @@
       </a>
     </div>
 
-    <!-- Content -->
     <div class="col-md-9 col-lg-10">
       <div class="content">
-        <!-- Top Menu -->
         <div class="top-menu">
           <a href="<?= site_url('siswa/tugas'); ?>" class="<?= ($this->uri->uri_string() == 'siswa/tugas') ? 'active' : '' ?>">Tugas</a>
           <a href="<?= site_url('siswa/nilai'); ?>" class="<?= ($this->uri->uri_string() == 'siswa/nilai') ? 'active' : '' ?>">Nilai</a>
         </div>
 
-        <!-- Konten utama -->
         <div>
           <?= $konten ?? '<p>Selamat datang di dashboard siswa</p>' ?>
         </div>
