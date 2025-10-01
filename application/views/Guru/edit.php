@@ -27,7 +27,7 @@
             </select>
         </div>
         <button type="submit" class="btn btn-primary">Update</button>
-        <a href="<?= base_url('materi/index/'.$materi->kategori) ?>" class="btn btn-secondary">Kembali</a>
+        <a href="<?= base_url('guru/materi/index/'.$materi->kategori) ?>" class="btn btn-secondary">Kembali</a>
     </form>
 </div>
 </body>

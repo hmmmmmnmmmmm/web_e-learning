@@ -64,4 +64,53 @@ class Soal extends CI_Controller {
 
         redirect('guru/soal');
     }
+
+    public function edit($id)
+    {
+        $guru_id = $this->session->userdata('id');
+        $soal = $this->db->get_where('soal', ['id' => $id, 'guru_id' => $guru_id])->row();
+
+        if (!$soal) show_404();
+
+        if ($this->input->post()) {
+            $data = [
+                'materi_id'     => $this->input->post('materi_id'),
+                'pertanyaan'    => $this->input->post('pertanyaan'),
+                'jawaban_benar' => $this->input->post('jawaban_benar'),
+                'opsi_a'        => $this->input->post('opsi_a'),
+                'opsi_b'        => $this->input->post('opsi_b'),
+                'opsi_c'        => $this->input->post('opsi_c'),
+                'opsi_d'        => $this->input->post('opsi_d')
+            ];
+            $this->db->update('soal', $data, ['id' => $id, 'guru_id' => $guru_id]);
+
+            redirect('guru/soal');
+        }
+
+        // ambil materi untuk dropdown
+        $this->db->where('guru_id', $guru_id);
+        $materi = $this->db->get('materi')->result();
+
+        $data = [
+            'judul'  => "Edit Soal",
+            'nama'   => $this->session->userdata('nama'),
+            'soal'   => $soal,
+            'materi' => $materi
+        ];
+
+        $this->load->view('guru/soal_edit', $data);
+    }
+
+    public function hapus($id)
+    {
+        $guru_id = $this->session->userdata('id');
+        $soal = $this->db->get_where('soal', ['id' => $id, 'guru_id' => $guru_id])->row();
+
+        if ($soal) {
+            $this->db->delete('soal', ['id' => $id, 'guru_id' => $guru_id]);
+            redirect('guru/soal');
+        } else {
+            show_404();
+        }
+    }
 }

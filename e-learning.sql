@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Sep 18, 2025 at 10:12 PM
+-- Generation Time: Oct 01, 2025 at 10:10 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.16
 
@@ -51,6 +51,13 @@ CREATE TABLE `materi` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `materi`
+--
+
+INSERT INTO `materi` (`id`, `guru_id`, `judul`, `isi`, `kategori`, `created_at`) VALUES
+(10, 2, '12', '12', 'narasi', '2025-09-22 03:41:52');
+
 -- --------------------------------------------------------
 
 --
@@ -64,6 +71,15 @@ CREATE TABLE `nilai` (
   `skor` int NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `nilai`
+--
+
+INSERT INTO `nilai` (`id`, `siswa_id`, `materi_id`, `skor`, `created_at`) VALUES
+(6, 6, NULL, 20, '2025-10-01 21:36:18'),
+(7, 6, NULL, 20, '2025-10-01 21:57:02'),
+(8, 6, NULL, 30, '2025-10-01 21:58:03');
 
 -- --------------------------------------------------------
 
@@ -83,6 +99,14 @@ CREATE TABLE `soal` (
   `opsi_d` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `soal`
+--
+
+INSERT INTO `soal` (`id`, `guru_id`, `materi_id`, `pertanyaan`, `jawaban_benar`, `opsi_a`, `opsi_b`, `opsi_c`, `opsi_d`, `created_at`) VALUES
+(1, 2, NULL, '1', 'opsi_a', '1', '1', '1', '1', '2025-09-21 12:35:02'),
+(3, 2, 10, '22', 'opsi_a', '22', '22', '22', '22', '2025-10-01 21:57:35');
 
 -- --------------------------------------------------------
 
@@ -128,6 +152,7 @@ ALTER TABLE `jawaban_siswa`
 --
 ALTER TABLE `materi`
   ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `kategori` (`kategori`),
   ADD KEY `guru_id` (`guru_id`);
 
 --
@@ -136,7 +161,7 @@ ALTER TABLE `materi`
 ALTER TABLE `nilai`
   ADD PRIMARY KEY (`id`),
   ADD KEY `siswa_id` (`siswa_id`),
-  ADD KEY `materi_id` (`materi_id`);
+  ADD KEY `materi_id` (`materi_id`) USING BTREE;
 
 --
 -- Indexes for table `soal`
@@ -144,7 +169,7 @@ ALTER TABLE `nilai`
 ALTER TABLE `soal`
   ADD PRIMARY KEY (`id`),
   ADD KEY `guru_id` (`guru_id`),
-  ADD KEY `materi_id` (`materi_id`);
+  ADD KEY `materi_id` (`materi_id`) USING BTREE;
 
 --
 -- Indexes for table `users`
@@ -167,19 +192,19 @@ ALTER TABLE `jawaban_siswa`
 -- AUTO_INCREMENT for table `materi`
 --
 ALTER TABLE `materi`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `nilai`
 --
 ALTER TABLE `nilai`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `soal`
 --
 ALTER TABLE `soal`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -215,8 +240,8 @@ ALTER TABLE `nilai`
 -- Constraints for table `soal`
 --
 ALTER TABLE `soal`
-  ADD CONSTRAINT `soal_ibfk_1` FOREIGN KEY (`guru_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `soal_ibfk_2` FOREIGN KEY (`materi_id`) REFERENCES `materi` (`id`) ON DELETE SET NULL;
+  ADD CONSTRAINT `fk_soal_materi` FOREIGN KEY (`materi_id`) REFERENCES `materi` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `soal_ibfk_1` FOREIGN KEY (`guru_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

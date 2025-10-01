@@ -80,7 +80,7 @@
            <i class="fa fa-pen me-2"></i> Soal
         </a>
         <a href="<?= site_url('guru/siswa'); ?>" 
-           class="<?= ($this->uri->segment(1) == 'guru/siswa') ? 'active' : '' ?>">
+           class="<?= ($this->uri->uri_string() == 'guru/siswa') ? 'active' : '' ?>">
            <i class="fa fa-users me-2"></i> Daftar Siswa
         </a>
         <a href="<?= site_url('guru/nilai'); ?>" 

@@ -15,11 +15,18 @@ class Dashboard extends CI_Controller {
 
     public function index()
     {
-        $data = [
-            'judul' => 'Dashboard Siswa',
-            'nama'  => $this->session->userdata('nama'),
-            'email' => $this->session->userdata('email')
+        // render konten
+        $konten = $this->load->view('siswa/home', [
+            'nama' => $this->session->userdata('nama')
+        ], TRUE);
+
+        // inject ke layout
+        $page = [
+            'judul'  => 'Dashboard Siswa',
+            'nama'   => $this->session->userdata('nama'),
+            'email'  => $this->session->userdata('email'),
+            'konten' => $konten
         ];
-        $this->load->view('siswa/dashboard', $data);
+        $this->load->view('siswa/dashboard', $page);
     }
-}
+}                              
